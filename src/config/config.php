@@ -3,9 +3,8 @@
  * Cấu hình kết nối Baokim B2B API
  * 
  * Hướng dẫn:
- * 1. Copy file này thành config.local.php
- * 2. Điền các thông tin được Baokim cung cấp
- * 3. KHÔNG commit file config.local.php lên git
+ * 1. Điền các thông tin được Baokim cung cấp vào file này
+ * 2. KHÔNG commit file này lên git nếu chứa thông tin thật
  */
 
 return [
