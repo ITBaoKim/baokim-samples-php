@@ -3,9 +3,18 @@
  * Cấu hình kết nối Baokim B2B API
  * 
  * Hướng dẫn:
- * 1. Điền các thông tin được Baokim cung cấp vào file này
- * 2. KHÔNG commit file này lên git nếu chứa thông tin thật
+ * 1. Copy file .env.example thành .env tại thư mục gốc project
+ * 2. Điền các thông tin được Baokim cung cấp vào file .env
+ * 3. KHÔNG commit file .env lên git
  */
+
+// Load phpdotenv
+$autoloadPath = __DIR__ . '/../../vendor/autoload.php';
+if (file_exists($autoloadPath)) {
+    require_once $autoloadPath;
+    $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../..');
+    $dotenv->safeLoad();
+}
 
 return [
     // ==================================================
@@ -17,12 +26,12 @@ return [
      * - Dev/Test: https://devtest.baokim.vn
      * - Production: https://openapi.baokim.vn
      */
-    'base_url' => 'https://devtest.baokim.vn',
+    'base_url' => $_ENV['BAOKIM_BASE_URL'] ?? 'https://devtest.baokim.vn',
     
     /**
      * Timeout cho các request (giây)
      */
-    'timeout' => 30,
+    'timeout' => (int)($_ENV['BAOKIM_TIMEOUT'] ?? 30),
     
     // ==================================================
     // THÔNG TIN XÁC THỰC MERCHANT
@@ -31,17 +40,17 @@ return [
     /**
      * Mã Merchant được Baokim cung cấp
      */
-    'merchant_code' => 'YOUR_MERCHANT_CODE',
+    'merchant_code' => $_ENV['BAOKIM_MERCHANT_CODE'] ?? '',
     
     /**
      * Client ID cho OAuth2
      */
-    'client_id' => 'YOUR_CLIENT_ID',
+    'client_id' => $_ENV['BAOKIM_CLIENT_ID'] ?? '',
     
     /**
      * Client Secret cho OAuth2
      */
-    'client_secret' => 'YOUR_CLIENT_SECRET',
+    'client_secret' => $_ENV['BAOKIM_CLIENT_SECRET'] ?? '',
     
     // ==================================================
     // THÔNG TIN MASTER/SUB MERCHANT (cho mô hình Master MRC)
@@ -50,12 +59,20 @@ return [
     /**
      * Mã Master Merchant (nếu là mô hình Master MRC)
      */
-    'master_merchant_code' => 'YOUR_MASTER_MERCHANT_CODE',
+    'master_merchant_code' => $_ENV['BAOKIM_MASTER_MERCHANT_CODE'] ?? '',
     
     /**
      * Mã Sub Merchant (nếu là mô hình Master MRC)
      */
-    'sub_merchant_code' => 'YOUR_SUB_MERCHANT_CODE',
+    'sub_merchant_code' => $_ENV['BAOKIM_SUB_MERCHANT_CODE'] ?? '',
+
+    // ==================================================
+    // THÔNG TIN DIRECT CONNECTION (không qua Master Merchant)
+    // ==================================================
+
+    'direct_merchant_code' => $_ENV['BAOKIM_DIRECT_MERCHANT_CODE'] ?? '',
+    'direct_client_id' => $_ENV['BAOKIM_DIRECT_CLIENT_ID'] ?? '',
+    'direct_client_secret' => $_ENV['BAOKIM_DIRECT_CLIENT_SECRET'] ?? '',
     
     // ==================================================
     // CẤU HÌNH CHỮ KÝ SỐ (RSA)
@@ -82,15 +99,15 @@ return [
     /**
      * URL callback khi thanh toán thành công
      */
-    'url_success' => 'https://your-domain.com/payment/success',
+    'url_success' => $_ENV['BAOKIM_URL_SUCCESS'] ?? 'https://your-domain.com/payment/success',
     
     /**
      * URL callback khi thanh toán thất bại
      */
-    'url_fail' => 'https://your-domain.com/payment/fail',
+    'url_fail' => $_ENV['BAOKIM_URL_FAIL'] ?? 'https://your-domain.com/payment/fail',
     
     /**
      * URL nhận webhook từ Baokim (gửi cho Baokim cấu hình)
      */
-    'webhook_url' => 'https://your-domain.com/webhook/baokim',
+    'webhook_url' => $_ENV['BAOKIM_WEBHOOK_URL'] ?? 'https://your-domain.com/webhook/baokim',
 ];

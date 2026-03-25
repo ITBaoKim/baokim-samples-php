@@ -2,9 +2,12 @@
 
 # Dependencies - không commit
 /vendor/
+composer.phar
+composer.lock
 
 # Config thực - không commit
 src/config/config.php
+.env
 
 # Keys - không commit private key
 src/keys/merchant_private.pem
